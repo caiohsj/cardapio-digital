@@ -3,7 +3,9 @@ import { router } from './router'
 
 function App() {
   return (
-    <RouterProvider router={router} />
+    <div className="p-8">
+      <RouterProvider router={router} />
+    </div>
   )
 }
 
