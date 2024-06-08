@@ -4,12 +4,12 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 import { IGroup } from "@/interfaces/group";
 import { useNavigate } from "react-router-dom";
 
 export function GroupList(props: { groups: IGroup[] }) {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   return (
     <div className="grid grid-cols-4 gap-6">
@@ -33,7 +33,7 @@ export function GroupList(props: { groups: IGroup[] }) {
                 </CardContent>
               </div>
             </Card>
-          )
+          );
         })
       }
     </div>

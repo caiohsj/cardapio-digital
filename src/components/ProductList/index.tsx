@@ -5,7 +5,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 import { IProduct } from "@/interfaces/product";
 
 export function ProductList(props: { products: IProduct[] }) {
@@ -30,9 +30,9 @@ export function ProductList(props: { products: IProduct[] }) {
               </div>
               <img src={img} alt={nome} className="flex w-40 h-40 object-cover" />
             </Card>
-          )
+          );
         })
       }
     </div>
-  )
+  );
 }

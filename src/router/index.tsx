@@ -12,4 +12,4 @@ export const router = createBrowserRouter([
     path: "/groups/:groupId/products",
     element: <Layout><Products /></Layout>
   }
-])
+]);
