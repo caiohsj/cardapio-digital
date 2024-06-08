@@ -1,9 +1,4 @@
 import { GroupList } from "@/components/GroupList"
-import {
-Menubar,
-MenubarMenu,
-MenubarTrigger,
-} from "@/components/ui/menubar"
 import { IGroup } from "@/interfaces/group";
 
 export function Home() {
@@ -36,23 +31,9 @@ export function Home() {
       alias: "Marmitas",
       img: "pizza.jpg"
     },
-  ];
+  ]
 
   return (
-    <div>
-      <div className="flex justify-center gap-10 py-4 mb-8 border-b border-b-black">
-        <h1 className="text-2xl text-nowrap text-left font-bold font-mono">Cardápio Digital</h1>
-        <Menubar className="w-full flex justify-center border-none">
-          <MenubarMenu>
-            <MenubarTrigger className="cursor-pointer hover:bg-accent hover:text-accent-foreground">Inicio</MenubarTrigger>
-          </MenubarMenu>
-          <MenubarMenu>
-            <MenubarTrigger className="cursor-pointer hover:bg-accent hover:text-accent-foreground">Produtos</MenubarTrigger>
-          </MenubarMenu>
-        </Menubar>
-      </div>
-
-      <GroupList groups={groups} />
-    </div>
+    <GroupList groups={groups} />
   )
 }

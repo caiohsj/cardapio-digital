@@ -6,33 +6,33 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { IProduct } from "@/interfaces/product";
 
-export function ProductList() {
+export function ProductList(props: { products: IProduct[] }) {
   return (
     <div className="grid grid-cols-2 gap-6">
       {
-        [1,2,3].map(() => {
+        props.products.map(({ id, nome, descricao, valor, img }) => {
           return (
-            <Card className="flex flex-row items-center p-4">
+            <Card className="flex flex-row items-center p-4" key={id}>
               <div className="flex flex-col w-full">
                 <CardHeader>
-                  <CardTitle>Pizza Margherita</CardTitle>
+                  <CardTitle>{ nome }</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <CardDescription className="mb-4">
-                    Mussarela , requeijão , presunto tomate e orégano
+                    { descricao }
                   </CardDescription>
-                  <p className="font-bold">Serve 4 pessoas</p>
                 </CardContent>
                 <CardFooter>
-                  <p>R$ 45,00</p>
+                  <p>R$ { valor }</p>
                 </CardFooter>
               </div>
-              <img src="pizza.jpg" alt="" className="flex w-40 h-40 object-cover" />
+              <img src={img} alt={nome} className="flex w-40 h-40 object-cover" />
             </Card>
           )
         })
       }
     </div>
-  );
+  )
 }
