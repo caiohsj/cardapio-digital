@@ -10,7 +10,7 @@ import { IProduct } from "@/interfaces/product";
 
 export function ProductList(props: { products: IProduct[] }) {
   return (
-    <div className="grid grid-cols-2 gap-6">
+    <div className="grid gap-6 lg:grid-cols-2">
       {
         props.products.map(({ id, nome, descricao, valor, img }) => {
           return (

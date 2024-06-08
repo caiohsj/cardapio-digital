@@ -12,7 +12,7 @@ export function GroupList(props: { groups: IGroup[] }) {
   const navigate = useNavigate();
 
   return (
-    <div className="grid grid-cols-4 gap-6">
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {
         props.groups.map(({ id, descricao, alias, img }) => {
           return (
