@@ -5,7 +5,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { IGroup } from "@/interfaces/group";
+import { IGroup } from "@/interfaces/data/group";
 import { useNavigate } from "react-router-dom";
 
 export function GroupList(props: { groups: IGroup[] }) {

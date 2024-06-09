@@ -1,4 +1,4 @@
-import { IGroup } from "@/interfaces/group";
+import { IGroup } from "@/interfaces/data/group";
 
 export const groups: IGroup[] = [
   {

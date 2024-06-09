@@ -6,13 +6,20 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { IProduct } from "@/interfaces/product";
+import { ICartProduct, IProduct } from "@/interfaces/data/product";
+import { store } from "@/store";
+import { add } from "@/store/reducers/cart";
+import { Form } from "./form";
 
 export function ProductList(props: { products: IProduct[] }) {
+  const addProduct = (product: ICartProduct) => {
+    store.dispatch(add(product));
+  };
+
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       {
-        props.products.map(({ id, nome, descricao, valor, img }) => {
+        props.products.map(({ id, group_id, uuid, nome, descricao, valor, img }) => {
           return (
             <Card className="flex flex-row items-center p-4" key={id}>
               <div className="flex flex-col w-full">
@@ -24,8 +31,10 @@ export function ProductList(props: { products: IProduct[] }) {
                     { descricao }
                   </CardDescription>
                 </CardContent>
-                <CardFooter>
+                <CardFooter className="gap-4">
                   <p>R$ { valor }</p>
+
+                  <Form onAdd={addProduct} product={{ id, group_id, uuid, nome, descricao, valor, img }} />
                 </CardFooter>
               </div>
               <img src={img} alt={nome} className="flex w-40 h-40 object-cover" />
