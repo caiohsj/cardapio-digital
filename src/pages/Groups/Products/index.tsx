@@ -1,10 +1,13 @@
 import { ProductList } from "@/components/ProductList";
-import { groups } from "@/data/groups";
-import { products } from "@/data/products";
+import { useAppSelector } from "@/hooks/store";
+import { allGroups } from "@/store/reducers/groups";
+import { allProducts } from "@/store/reducers/products";
 import { useParams } from "react-router-dom";
 
 export function Products() {
   const { groupId } = useParams();
+  const groups = useAppSelector(allGroups);
+  const products = useAppSelector(allProducts);
 
   return (
     <div>

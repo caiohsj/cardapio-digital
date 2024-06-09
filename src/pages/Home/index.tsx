@@ -1,7 +1,10 @@
 import { GroupList } from "@/components/GroupList";
-import { groups } from "@/data/groups";
+import { useAppSelector } from "@/hooks/store";
+import { allGroups } from "@/store/reducers/groups";
 
 export function Home() {
+  const groups = useAppSelector(allGroups);
+
   return (
     <GroupList groups={groups} />
   );

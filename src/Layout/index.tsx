@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { useAppSelector } from "@/hooks/store";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
+import { selectedProducts } from "@/store/reducers/cart";
 
 type Link = {
   text: string;
@@ -21,7 +22,7 @@ export function Layout(props: { children: JSX.Element }) {
     { text: "Inicio", path: "/" },
     { text: "Produtos", path: "/products" }
   ];
-  const prods = useAppSelector(state => state.cart.products);
+  const prods = useAppSelector(selectedProducts);
   const total = () => {
     return (prods.map(({ quantity, valor }) => quantity * valor).reduce((prev, current) => prev + current, 0));
   };

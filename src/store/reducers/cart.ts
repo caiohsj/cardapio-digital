@@ -26,6 +26,6 @@ const cartSlice = createSlice({
 
 export const { add } = cartSlice.actions;
 
-export const selectProducts = (state: RootState) => state.cart.products;
+export const selectedProducts = (state: RootState) => state.cart.products;
 
 export default cartSlice.reducer;
