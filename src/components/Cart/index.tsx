@@ -4,6 +4,7 @@ import { useAppSelector } from "@/hooks/store";
 import { selectedProducts } from "@/store/reducers/cart";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
 
 export function Cart() {
   const prods = useAppSelector(selectedProducts);
@@ -12,6 +13,31 @@ export function Cart() {
   };
   const [openCartDetails, setOpenCartDetails] = useState(false);
   const [currentStep, setCurrentStep] = useState(0);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+
+  const handleCreateOrderForm = () => {
+    if (import.meta.env.VITE_CREATE_ORDER_ENDPOINT) {
+      const headers = new Headers();
+      headers.append("Content-Type", "application/json");
+
+      const response = fetch(import.meta.env.VITE_CREATE_ORDER_ENDPOINT, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ name, phone, products: prods })
+      });
+
+      response.then(() => {
+        setOpenCartDetails(false);
+        toast("Pedido enviado!");
+      });
+    } else {
+      setTimeout(() => {
+        setOpenCartDetails(false);
+        toast("Pedido enviado!");
+      }, 1000);
+    }
+  };
 
   const sheetContent = () => {
     if (currentStep == 1) {
@@ -29,9 +55,9 @@ export function Cart() {
           <SheetTitle className="text-2xl my-4">Enviar seu pedido</SheetTitle>
 
           <form className="flex flex-col gap-4">
-            <Input placeholder="Seu nome" />
-            <Input placeholder="Seu número de telefone" />
-            <Button type="button">Enviar</Button>
+            <Input placeholder="Seu nome" value={name} onChange={(e) => setName(e.target.value)} />
+            <Input placeholder="Seu número de telefone" value={phone} onChange={(e) => setPhone(e.target.value)} />
+            <Button type="button" onClick={handleCreateOrderForm}>Enviar</Button>
           </form>
         </SheetContent>
       );
