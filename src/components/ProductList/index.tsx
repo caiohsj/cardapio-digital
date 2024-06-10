@@ -8,12 +8,13 @@ import {
 } from "@/components/ui/card";
 import { ICartProduct, IProduct } from "@/interfaces/data/product";
 import { store } from "@/store";
-import { add } from "@/store/reducers/cart";
+import { add, toggleOpenCartDetails } from "@/store/reducers/cart";
 import { Form } from "./form";
 
 export function ProductList(props: { products: IProduct[] }) {
   const addProduct = (product: ICartProduct) => {
     store.dispatch(add(product));
+    store.dispatch(toggleOpenCartDetails());
   };
 
   return (
