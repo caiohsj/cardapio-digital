@@ -5,8 +5,8 @@ import {
   MenubarTrigger,
 } from "@/components/ui/menubar";
 import { NavLink } from "react-router-dom";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+// import { Input } from "@/components/ui/input";
+// import { Button } from "@/components/ui/button";
 import { Cart } from "@/components/Cart";
 
 type Link = {
