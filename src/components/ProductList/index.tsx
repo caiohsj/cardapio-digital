@@ -10,6 +10,7 @@ import { ICartProduct, IProduct } from "@/interfaces/data/product";
 import { store } from "@/store";
 import { add, toggleOpenCartDetails } from "@/store/reducers/cart";
 import { Form } from "./form";
+import { formatCurrency } from "@/lib/utils";
 
 export function ProductList(props: { products: IProduct[] }) {
   const addProduct = (product: ICartProduct) => {
@@ -33,7 +34,7 @@ export function ProductList(props: { products: IProduct[] }) {
                   </CardDescription>
                 </CardContent>
                 <CardFooter className="gap-4">
-                  <p>R$ { valor }</p>
+                  <p>{formatCurrency(valor)}</p>
 
                   <Form onAdd={addProduct} product={{ id, group_id, uuid, nome, descricao, valor, img }} />
                 </CardFooter>
