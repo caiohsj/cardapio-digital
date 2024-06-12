@@ -39,10 +39,10 @@ export function Layout(props: { children: JSX.Element }) {
             </MenubarMenu>
           ))}
         </Menubar>
-        <div className="flex max-w-sm items-center space-x-2">
+        {/* <div className="flex max-w-sm items-center space-x-2">
           <Input type="search" placeholder="Busque por um produto" />
           <Button type="button" className="">Buscar</Button>
-        </div>
+        </div> */}
 
         <Cart />
       </div>
