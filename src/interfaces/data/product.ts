@@ -17,4 +17,5 @@ export interface ICartProduct {
   img: string;
   valor: number;
   quantity: number;
+  notes: string;
 }

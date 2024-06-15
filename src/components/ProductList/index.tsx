@@ -11,6 +11,8 @@ import { store } from "@/store";
 import { add, toggleOpenCartDetails } from "@/store/reducers/cart";
 import { Form } from "./form";
 import { formatCurrency } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 export function ProductList(props: { products: IProduct[] }) {
   const addProduct = (product: ICartProduct) => {
@@ -36,7 +38,14 @@ export function ProductList(props: { products: IProduct[] }) {
                 <CardFooter className="gap-4">
                   <p>{formatCurrency(valor)}</p>
 
-                  <Form onAdd={addProduct} product={{ id, group_id, uuid, nome, descricao, valor, img }} />
+                  <Popover>
+                    <PopoverTrigger>
+                      <Button type="button">Adicionar</Button>
+                    </PopoverTrigger>
+                    <PopoverContent>
+                      <Form onAdd={addProduct} product={{ id, group_id, uuid, nome, descricao, valor, img }} />
+                    </PopoverContent>
+                  </Popover>
                 </CardFooter>
               </div>
               <img src={img} alt={nome} className="flex w-40 h-40 object-cover" />

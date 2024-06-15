@@ -72,12 +72,15 @@ export function Cart() {
       <SheetContent onClose={() => toggleCartDetails()}>
         <SheetTitle className="text-2xl my-4">Seu pedido</SheetTitle>
         <ul>
-          {prods.map(({ id, nome, quantity, valor }) => (
-            <li className="flex justify-between" key={id}>
-              <span>
-                {`${quantity}x ${nome}`}
-              </span>
-              <span>{formatCurrency(valor)}</span>
+          {prods.map(({ id, nome, quantity, valor, notes }) => (
+            <li key={id}>
+              <div className="flex justify-between">
+                <span>
+                  {`${quantity}x ${nome}`}
+                </span>
+                <span>{formatCurrency(valor)}</span>
+              </div>
+              <p className="text-slate-400">{notes}</p>
             </li>
           ))}
         </ul>
