@@ -1,11 +1,11 @@
-import { GroupList } from "@/components/GroupList";
+import { ProductList } from "@/components/ProductList";
 import { useAppSelector } from "@/hooks/store";
-import { allGroups } from "@/store/reducers/groups";
+import { allProducts } from "@/store/reducers/products";
 
 export function Home() {
-  const groups = useAppSelector(allGroups);
+  const products = useAppSelector(allProducts);
 
   return (
-    <GroupList groups={groups} />
+    <ProductList products={products} />
   );
 }

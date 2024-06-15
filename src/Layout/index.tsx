@@ -8,6 +8,8 @@ import { NavLink } from "react-router-dom";
 // import { Input } from "@/components/ui/input";
 // import { Button } from "@/components/ui/button";
 import { Cart } from "@/components/Cart";
+import { useAppSelector } from "@/hooks/store";
+import { allGroups } from "@/store/reducers/groups";
 
 type Link = {
   text: string;
@@ -15,9 +17,10 @@ type Link = {
 }
 
 export function Layout(props: { children: JSX.Element }) {
+  const groups = useAppSelector(allGroups);
   const links: Link[] = [
     { text: "Inicio", path: "/" },
-    { text: "Produtos", path: "/products" }
+    ...groups.map(({ descricao, id }) => ({ text: descricao, path: `/groups/${id}/products` }))
   ];
 
   return (
