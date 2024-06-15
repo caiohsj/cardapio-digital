@@ -1,5 +1,11 @@
+import { ProductList } from "@/components/ProductList";
+import { useAppSelector } from "@/hooks/store";
+import { allProducts } from "@/store/reducers/products";
+
 export function Home() {
+  const products = useAppSelector(allProducts);
+
   return (
-    <h1>Home</h1>
-  )
+    <ProductList products={products} />
+  );
 }
