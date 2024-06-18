@@ -11,7 +11,6 @@ import { store } from "@/store";
 import { add, toggleOpenCartDetails } from "@/store/reducers/cart";
 import { Form } from "./form";
 import { formatCurrency } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 export function ProductList(props: { products: IProduct[] }) {
@@ -40,7 +39,7 @@ export function ProductList(props: { products: IProduct[] }) {
 
                   <Popover>
                     <PopoverTrigger>
-                      <Button type="button">Adicionar</Button>
+                      Adicionar
                     </PopoverTrigger>
                     <PopoverContent>
                       <Form onAdd={addProduct} product={{ id, group_id, uuid, nome, descricao, valor, img }} />
