@@ -25,7 +25,7 @@ export function ProductList(props: { products: IProduct[] }) {
       {
         props.products.map(({ id, group_id, uuid, nome, descricao, valor, img }) => {
           return (
-            <Card className="flex flex-row items-center p-4" key={id}>
+            <Card className="flex flex-col-reverse items-center p-4 sm:flex-row" key={id}>
               <div className="flex flex-col w-full">
                 <CardHeader>
                   <CardTitle>{ nome }</CardTitle>
