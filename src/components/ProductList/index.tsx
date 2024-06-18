@@ -11,7 +11,6 @@ import { store } from "@/store";
 import { add, toggleOpenCartDetails } from "@/store/reducers/cart";
 import { Form } from "./form";
 import { formatCurrency } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 export function ProductList(props: { products: IProduct[] }) {
@@ -25,8 +24,8 @@ export function ProductList(props: { products: IProduct[] }) {
       {
         props.products.map(({ id, group_id, uuid, nome, descricao, valor, img }) => {
           return (
-            <Card className="flex flex-row items-center p-4" key={id}>
-              <div className="flex flex-col w-full">
+            <Card className="flex flex-col-reverse items-center p-4 sm:flex-row" key={id}>
+              <div className="flex flex-col w-full items-center sm:items-start">
                 <CardHeader>
                   <CardTitle>{ nome }</CardTitle>
                 </CardHeader>
@@ -40,7 +39,7 @@ export function ProductList(props: { products: IProduct[] }) {
 
                   <Popover>
                     <PopoverTrigger>
-                      <Button type="button">Adicionar</Button>
+                      Adicionar
                     </PopoverTrigger>
                     <PopoverContent>
                       <Form onAdd={addProduct} product={{ id, group_id, uuid, nome, descricao, valor, img }} />
