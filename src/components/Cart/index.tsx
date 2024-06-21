@@ -22,26 +22,19 @@ export function Cart() {
   };
 
   const handleCreateOrderForm = () => {
-    if (import.meta.env.VITE_CREATE_ORDER_ENDPOINT) {
-      const headers = new Headers();
-      headers.append("Content-Type", "application/json");
+    const headers = new Headers();
+    headers.append("Content-Type", "application/json");
 
-      const response = fetch(import.meta.env.VITE_CREATE_ORDER_ENDPOINT, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({ name, phone, products: prods })
-      });
+    const response = fetch(`${import.meta.env.VITE_API_BASE_URL}/v1/michael/pedidos`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ cliente: { nome: name, celular: phone }, pedido_itens: prods })
+    });
 
-      response.then(() => {
-        toggleCartDetails();
-        toast("Pedido enviado!");
-      });
-    } else {
-      setTimeout(() => {
-        toggleCartDetails();
-        toast("Pedido enviado!");
-      }, 1000);
-    }
+    response.then(() => {
+      toggleCartDetails();
+      toast("Pedido enviado!");
+    });
   };
 
   const sheetContent = () => {
