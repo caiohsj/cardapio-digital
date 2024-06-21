@@ -11,7 +11,7 @@ export function Cart() {
   const prods = useAppSelector(selectedProducts);
   const openCartDetails = useAppSelector(isOpenCartDetails);
   const total = () => {
-    return (prods.map(({ quantity, valor }) => quantity * valor).reduce((prev, current) => prev + current, 0));
+    return (prods.map(({ qtde, valor_unit }) => qtde * valor_unit).reduce((prev, current) => prev + current, 0));
   };
   const [currentStep, setCurrentStep] = useState(0);
   const [name, setName] = useState("");
@@ -72,15 +72,15 @@ export function Cart() {
       <SheetContent onClose={() => toggleCartDetails()}>
         <SheetTitle className="text-2xl my-4">Seu pedido</SheetTitle>
         <ul>
-          {prods.map(({ id, nome, quantity, valor, notes }) => (
-            <li key={id}>
+          {prods.map(({ produto_id, produto, qtde, valor_unit, obs }) => (
+            <li key={produto_id}>
               <div className="flex justify-between">
                 <span>
-                  {`${quantity}x ${nome}`}
+                  {`${qtde}x ${produto}`}
                 </span>
-                <span>{formatCurrency(valor)}</span>
+                <span>{formatCurrency(valor_unit)}</span>
               </div>
-              <p className="text-slate-400">{notes}</p>
+              <p className="text-slate-400">{obs}</p>
             </li>
           ))}
         </ul>

@@ -35,7 +35,7 @@ export function Form({ onAdd, product }: IAddProductFormProps) {
       <Input type="number" placeholder="Quantidade" value={quantity} onChange={(e) => onChangeQuantityInput(e)} />
       {error ? <span className="text-red-400">{error}</span> : <></>}
       <Textarea placeholder="Algum comentário? Ex: tirar a cebola..." value={notes} onChange={(e) => setNotes(e.target.value)} />
-      <Button type="button" onClick={() => onAdd({ ...product, quantity, notes })} disabled={submitDisabled}>Pronto</Button>
+      <Button type="button" onClick={() => onAdd({ produto_id: product.id, produto: product.name, qtde: quantity, valor_unit: product.valor, obs: notes })} disabled={submitDisabled}>Pronto</Button>
     </div>
   );
 }

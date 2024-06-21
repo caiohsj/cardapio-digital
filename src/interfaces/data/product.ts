@@ -9,13 +9,9 @@ export interface IProduct {
 }
 
 export interface ICartProduct {
-  id: number;
-  group_id: number;
-  uuid: string;
-  descricao: string;
-  nome: string;
-  img: string;
-  valor: number;
-  quantity: number;
-  notes: string;
+  produto_id: number;
+  produto: string;
+  valor_unit: number;
+  qtde: number;
+  obs: string;
 }
