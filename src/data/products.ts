@@ -3,12 +3,19 @@ import { store } from "@/store";
 import { fetchAll } from "@/store/reducers/products";
 
 interface ProductsResponse {
-  data: { produtos: IProduct[] }
+  data: { Produtos: IProduct[] }
 }
 
-export const fetchProducts = async (): Promise<void> => {
-  const res = await fetch(import.meta.env.VITE_PRODUCTS_ENDPOINT);
+export const fetchProductsByGroup = async (groupId: number): Promise<void> => {
+  const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/v1/michael/produtos/group/${groupId}`);
   const json: ProductsResponse = await res.json();
 
-  store.dispatch(fetchAll(json.data.produtos));
+  store.dispatch(fetchAll(json.data.Produtos));
+};
+
+export const fetchProducts = async (): Promise<void> => {
+  const res = await fetch(`${import.meta.env.VITE_API_BASE_URL}/v1/michael/produtos`);
+  const json: ProductsResponse = await res.json();
+
+  store.dispatch(fetchAll(json.data.Produtos));
 };

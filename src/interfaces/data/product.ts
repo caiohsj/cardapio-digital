@@ -3,7 +3,7 @@ export interface IProduct {
   group_id: number;
   uuid: string;
   descricao: string;
-  nome: string;
+  name: string;
   img: string;
   valor: number;
 }
