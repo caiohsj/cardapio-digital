@@ -23,7 +23,7 @@ export function Layout(props: { children: JSX.Element }) {
   const groups = useAppSelector(allGroups);
   const links: Link[] = [
     { text: "Inicio", path: "/" },
-    ...groups.map(({ descricao, id }) => ({ text: descricao, path: `/groups/${id}/products` }))
+    ...groups.map(({ name, id }) => ({ text: name, path: `/groups/${id}/products` }))
   ];
   const [showMobileMenu, setShowMobileMenu] = useState(false);
 
