@@ -1,7 +1,6 @@
 export interface IGroup {
   id: number;
   uuid: string;
-  descricao: string;
+  name: string;
   alias: string;
-  img: string;
 }

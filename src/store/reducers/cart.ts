@@ -18,10 +18,10 @@ const cartSlice = createSlice({
   reducers: {
     add: (state, action: PayloadAction<ICartProduct>) => {
       const newProduct = action.payload;
-      const productId = state.products.findIndex(({ id }) => id === newProduct.id);
+      const productId = state.products.findIndex(({ produto_id }) => produto_id === newProduct.produto_id);
 
       if (productId === -1) state.products.push(newProduct);
-      else state.products[productId].quantity = state.products[productId].quantity + newProduct.quantity;
+      else state.products[productId].qtde = state.products[productId].qtde + newProduct.qtde;
     },
     toggleOpenCartDetails: (state) => {
       state.openCartDetails = !state.openCartDetails;
