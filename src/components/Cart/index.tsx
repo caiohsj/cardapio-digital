@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { formatCurrency } from "@/lib/utils";
+import PhoneInput from "react-phone-number-input/input";
 
 export function Cart() {
   const prods = useAppSelector(selectedProducts);
@@ -28,7 +29,11 @@ export function Cart() {
     const response = fetch(`${import.meta.env.VITE_API_BASE_URL}/v1/michael/pedidos`, {
       method: "POST",
       headers,
-      body: JSON.stringify({ cliente: { nome: name, celular: phone }, pedido_itens: prods })
+      body: JSON.stringify({
+        cliente: { nome: name, celular: phone },
+        pedido: { valor_desconto: 0 },
+        pedido_itens: prods
+      })
     });
 
     response.then(() => {
@@ -54,7 +59,11 @@ export function Cart() {
 
           <form className="flex flex-col gap-4">
             <Input placeholder="Seu nome" value={name} onChange={(e) => setName(e.target.value)} />
-            <Input placeholder="Seu número de telefone" value={phone} onChange={(e) => setPhone(e.target.value)} />
+            <PhoneInput
+              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              placeholder="Seu número de telefone"
+              value={phone} onChange={(phoneNumber) => setPhone(String(phoneNumber?.toString()))}
+            />
             <Button type="button" onClick={handleCreateOrderForm}>Enviar</Button>
           </form>
         </SheetContent>
