@@ -59,8 +59,8 @@ export function Product({ product }: IProductProps) {
             <Close width={36} height={36} />
           </button>
         </div>
-        <div className="flex w-fit">
-          <img src={product.img} alt={product.name} className="flex object-cover" width={520} height={520} />
+        <div className="flex flex-col md:flex-row md:w-[320px] lg:w-[800px] xl:w-[1000px]">
+          <img src={product.img} alt={product.name} className="flex w-full object-cover" />
 
           <div className="flex flex-col gap-4">
             <h2 className="text-center">

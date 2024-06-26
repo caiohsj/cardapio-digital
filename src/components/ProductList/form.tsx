@@ -19,7 +19,7 @@ export function Form({ onAdd, product }: IAddProductFormProps) {
   };
 
   return (
-    <div className="flex flex-col w-96 gap-4">
+    <div className="flex w-full flex-col gap-4">
       <Textarea placeholder="Algum comentário? Ex: tirar a cebola..." value={notes} onChange={(e) => setNotes(e.target.value)} />
       <div className="flex gap-4 justify-end">
         <div className="flex gap-4 px-2 py-2 border border-slate-300 rounded-sm">
