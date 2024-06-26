@@ -13,6 +13,7 @@ import { store } from "@/store";
 import { add, toggleOpenCartDetails } from "@/store/reducers/cart";
 import { Form } from "../form";
 import { useRef } from "react";
+import { Close } from "@/components/ui/icons/Close";
 
 export function Product({ product }: IProductProps) {
   const addProduct = (product: ICartProduct) => {
@@ -55,7 +56,7 @@ export function Product({ product }: IProductProps) {
       <dialog ref={dialogRef} className="p-4 rounded-md">
         <div className="flex justify-end">
           <button className="outline-none hover:text-slate-500" onClick={closeDialog}>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 32 32" width={36} height={36}><rect width="2.26" height="20.36" x="8" y="9.6" rx="1.13" transform="rotate(-45 8 9.6)"></rect><rect width="2.26" height="20.36" x="22.4" y="8" rx="1.13" transform="rotate(45 22.4 8)"></rect></svg>
+            <Close width={36} height={36} />
           </button>
         </div>
         <div className="flex w-fit">
