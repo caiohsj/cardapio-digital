@@ -1,0 +1,79 @@
+.react-international-phone-input-container {
+    display: flex;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    gap: 8px;
+}
+
+.react-international-phone-input-container > .react-international-phone-input {
+    outline: none;
+}
+
+.react-international-phone-input-container > .react-international-phone-country-selector {
+    display: flex;
+    position: relative;
+}
+
+.react-international-phone-input-container > .react-international-phone-country-selector > .react-international-phone-country-selector-button {
+    display: flex;
+    width: 26px;
+    height: 26px;
+}
+
+.react-international-phone-input-container >
+.react-international-phone-country-selector >
+.react-international-phone-country-selector-button >
+.react-international-phone-country-selector-button__button-content {
+    display: flex;
+    width: 100%;
+    height: 26px;
+}
+
+.react-international-phone-input-container >
+.react-international-phone-country-selector >
+.react-international-phone-country-selector-dropdown {
+    position: absolute;
+    top: 34px;
+    left: -12px;
+    width: fit-content;
+    padding: 0 12px;
+    height: 320px;
+    overflow-y: scroll;
+    background-color: white;
+    border: 2px solid red;
+    border-radius: 6px;
+}
+
+.react-international-phone-input-container >
+.react-international-phone-country-selector >
+.react-international-phone-country-selector-dropdown >
+.react-international-phone-country-selector-dropdown__list-item {
+    display: flex;
+    gap: 4px;
+}
+
+.react-international-phone-input-container >
+.react-international-phone-country-selector >
+.react-international-phone-country-selector-dropdown >
+.react-international-phone-country-selector-dropdown__list-item:hover {
+    color: red;
+    cursor: default;
+}
+
+.react-international-phone-input-container >
+.react-international-phone-country-selector >
+.react-international-phone-country-selector-dropdown >
+.react-international-phone-country-selector-dropdown__list-item >
+.react-international-phone-flag-emoji {
+    width: 24px;
+    height: 24px;
+}
+
+.react-international-phone-input-container >
+.react-international-phone-country-selector >
+.react-international-phone-country-selector-dropdown >
+.react-international-phone-country-selector-dropdown__list-item >
+.react-international-phone-country-selector-dropdown__list-item-country-name {
+    text-wrap: nowrap;
+}
