@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { formatCurrency } from "@/lib/utils";
-import PhoneInput from "react-phone-number-input/input";
+import { CountryPhoneNumberInput } from "../CountryPhoneNumberInput";
 
 export function Cart() {
   const prods = useAppSelector(selectedProducts);
@@ -59,10 +59,9 @@ export function Cart() {
 
           <form className="flex flex-col gap-4">
             <Input placeholder="Seu nome" value={name} onChange={(e) => setName(e.target.value)} />
-            <PhoneInput
-              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            <CountryPhoneNumberInput
               placeholder="Seu número de telefone"
-              value={phone} onChange={(phoneNumber) => setPhone(String(phoneNumber?.toString()))}
+              value={phone} onChange={(phoneNumber) => setPhone(phoneNumber)}
             />
             <Button type="button" onClick={handleCreateOrderForm}>Enviar</Button>
           </form>
