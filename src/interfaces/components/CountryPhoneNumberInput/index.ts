@@ -1,5 +1,5 @@
 export interface CountryPhoneNumberInputProps {
-  onChange: (phone: string) => void;
+  onChange: (phone: string, valid: boolean) => void;
   value: string;
   placeholder: string;
 }
