@@ -53,7 +53,7 @@ export function Cart() {
   return (
     <div className="mb-4">
       <div className="flex justify-between">
-        <h1 className="text-xl">Meu Carrinho</h1>
+        <h1 className="text-xl">Meu Carrinho ({prods.length})</h1>
         <Button type="button" onClick={clearCart} className="flex gap-2" disabled={prods.length < 1}>
           <Trash width={20} height={20} />
           Limpar
