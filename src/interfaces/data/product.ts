@@ -14,4 +14,5 @@ export interface ICartProduct {
   valor_unit: number;
   qtde: number;
   obs: string;
+  data: IProduct;
 }

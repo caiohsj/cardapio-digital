@@ -8,6 +8,7 @@
 
 .react-international-phone-input-container > .react-international-phone-input {
     outline: none;
+    width: 100%;
 }
 
 .react-international-phone-input-container > .react-international-phone-country-selector {

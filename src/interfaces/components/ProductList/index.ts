@@ -8,3 +8,9 @@ export interface IAddProductFormProps {
 export interface IProductProps {
   product: IProduct;
 }
+
+export interface IQuantityControlProps {
+  decreaseQuantity: () => void;
+  incrementQuantity: () => void;
+  quantity: number;
+}
