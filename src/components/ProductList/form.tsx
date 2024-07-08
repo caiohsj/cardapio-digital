@@ -20,9 +20,9 @@ export function Form({ onAdd, product }: IAddProductFormProps) {
   };
 
   return (
-    <div className="flex w-full flex-col gap-4">
-      <Textarea placeholder="Algum comentário? Ex: tirar a cebola..." value={notes} onChange={(e) => setNotes(e.target.value)} />
-      <div className="flex gap-4 justify-end">
+    <div className="flex flex-col gap-4 md:items-center w-full sm:max-w-xl">
+      <Textarea className="w-full" placeholder="Algum comentário? Ex: tirar a cebola..." value={notes} onChange={(e) => setNotes(e.target.value)} />
+      <div className="w-full flex gap-4 md:justify-center">
         <QuantityControl
           incrementQuantity={incrementQuantity}
           decreaseQuantity={decreaseQuantity}
@@ -30,7 +30,7 @@ export function Form({ onAdd, product }: IAddProductFormProps) {
         />
         <Button
           type="button"
-          className="flex justify-between py-6 w-60"
+          className="w-full flex justify-between py-6 md:gap-4"
           onClick={() => onAdd({ produto_id: product.id, produto: product.name, qtde: quantity, valor_unit: product.valor, obs: notes, data: product })}
         >
           <span>Adicionar</span>

@@ -3,11 +3,11 @@ import { IGroup } from "@/interfaces/data/group";
 import { RootState } from "@/store";
 
 type GroupsState = {
-  groups: IGroup[]
+  groups: IGroup[];
 };
 
 const initialState: GroupsState = {
-  groups: []
+  groups: [],
 };
 
 const groupsSlice = createSlice({
@@ -16,7 +16,7 @@ const groupsSlice = createSlice({
   reducers: {
     fetchAll: (state, action: PayloadAction<IGroup[]>) => {
       state.groups = action.payload;
-    }
+    },
   }
 });
 
