@@ -41,7 +41,13 @@ export function Cart() {
       body: JSON.stringify({
         cliente: { nome: name, celular: phone },
         pedido: { valor_desconto: 0, valor_total:  total(), obs: ""},
-        pedido_itens: prods
+        pedido_itens: prods.map(({
+          produto_id,
+          produto,
+          qtde,
+          valor_unit,
+          obs
+        }) => ({ produto_id, produto, qtde, valor_unitario: valor_unit, valor_desconto: 0, obs }))
       })
     });
 
