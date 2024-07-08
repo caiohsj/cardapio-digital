@@ -1,8 +1,8 @@
 import { ICartProduct } from "@/interfaces/data/product";
 import { store } from "@/store";
-import { add, toggleOpenCartDetails } from "@/store/reducers/cart";
+import { add } from "@/store/reducers/cart";
 import { Form } from "@/components/ProductList/form";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useAppSelector } from "@/hooks/store";
 import { currentProduct } from "@/store/reducers/products";
 import { useEffect } from "react";
@@ -12,10 +12,11 @@ import { Back } from "@/components/ui/icons/Back";
 export function ProductDetails() {
   const { productId } = useParams();
   const product = useAppSelector(currentProduct);
+  const navigate = useNavigate();
 
   const addProduct = (product: ICartProduct) => {
     store.dispatch(add(product));
-    store.dispatch(toggleOpenCartDetails());
+    navigate("/cart");
   };
 
   useEffect(() => {
